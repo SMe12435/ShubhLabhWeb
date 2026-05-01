@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  /* ── Custom breakpoint for very small phones ── */
+  --breakpoint-xs: 380px;
+
+  /* ── Saffron — Diwali diya, marigold, auspicious energy ── */
+  --color-saffron: #D97706;
+  --color-saffron-dark: #B45309;
+  --color-saffron-light: #F59E0B;
+  --color-saffron-bright: #FCA811;
+  --color-saffron-surface: #FFFBEB;
+  --color-saffron-border: #FDE68A;
+
+  /* ── Gold — Lakshmi's grace, temple gold, prosperity ── */
+  --color-gold: #B8860B;
+  --color-gold-light: #D4AF37;
+  --color-gold-bright: #E8C537;
+  --color-gold-surface: #FEFCE8;
+  --color-gold-border: #FEF08A;
+
+  /* ── Vermillion — Sindoor, sacred tikka (use sparingly) ── */
+  --color-vermillion: #9B1C1C;
+  --color-vermillion-light: #B91C1C;
+  --color-vermillion-surface: #FFF5F5;
+
+  /* ── Cream/Ivory — Temple walls, dhoti, purity ── */
+  --color-cream: #FDFAF0;
+  --color-cream-dark: #F5EDD5;
+  --color-cream-deeper: #EDD9A8;
+  --color-cream-border: #E8D5A8;
+
+  /* ── Ink — Deep warm brown-black ── */
+  --color-ink: #1A0800;
+  --color-ink-soft: #2D1200;
+
+  /* ── Text ── */
+  --color-text: #2D1200;
+  --color-text-muted: #7C4012;
+  --color-text-light: #B87040;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: #FDFAF0;
+  color: #2D1200;
+}
+
+/* Traditional Indian border/divider motif */
+.border-motif {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #D97706 0px,
+    #D97706 6px,
+    transparent 6px,
+    transparent 10px,
+    #B8860B 10px,
+    #B8860B 16px,
+    transparent 16px,
+    transparent 20px
+  );
+  height: 3px;
+}
+
+/* Hide scrollbar but allow scrolling (for horizontal tab scroll) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
